@@ -1,0 +1,265 @@
+{
+  "name": "Shopify Order Notification (Quantity Routing)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "97721c0f-3ce5-4214-be70-87d204cf552c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "565eaa46-0c0e-4862-abe7-3a854691af3d",
+              "leftValue": "={{ $json.quantity }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ce99cfa6-516e-4895-837e-2337831d3e04",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "recipient@example.com",
+        "subject": "={{ \"New Shopify Order #\" + $json.order_id }}",
+        "emailType": "text",
+        "message": "={{ $json.notification_message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "e14b188e-0d91-488c-8cfe-084ee9646218",
+      "name": "Send a message",
+      "webhookId": "placeholder-webhook-id",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "placeholder-credential-id",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6a6443cf-7e30-431b-9c4a-db53236c1e6d",
+              "name": "order_id",
+              "value": 1001,
+              "type": "number"
+            },
+            {
+              "id": "587e3887-8535-4a26-8829-4efa7310db9d",
+              "name": "customer_name",
+              "value": "Alex Demo",
+              "type": "string"
+            },
+            {
+              "id": "05df9bb9-c3e5-4b32-b804-952eceb5a26d",
+              "name": "customer_email",
+              "value": "demo@example.com",
+              "type": "string"
+            },
+            {
+              "id": "367c9a3b-099b-4afa-8916-1750eb4e29f8",
+              "name": "product_name",
+              "value": "Sample Product",
+              "type": "string"
+            },
+            {
+              "id": "4df59467-2372-43c6-ba09-95c3f27244d0",
+              "name": "quantity",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "b83e354f-363b-44e6-8e6d-5c11390bbc21",
+              "name": "total",
+              "value": 49.98,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "da05d8f1-4cb9-4110-92b0-892d24a1a780",
+      "name": "Mock Order Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "86250fdc-9a22-4f4e-bd1d-8234dfd2a9ac",
+              "name": "order_type",
+              "value": "Multi-item order",
+              "type": "string"
+            },
+            {
+              "id": "7897c6ef-645b-4c57-852a-a1e81ea64d11",
+              "name": "notification_message",
+              "value": "={{ \"New Shopify Order!\\nOrder ID: \" + $json.order_id + \"\\nCustomer: \" + $json.customer_name + \"\\nProduct: \" + $json.product_name + \"\\nQuantity: \" + $json.quantity + \"\\nTotal: $\" + $json.total + \"\\nType: Multi-item order\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        640,
+        -96
+      ],
+      "id": "996152a2-965a-4666-a70f-9f6a7764ee72",
+      "name": "Format Multi-Item Order"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "38362699-31d0-408e-8770-5bea04b5631e",
+              "name": "order_type",
+              "value": "Standard order",
+              "type": "string"
+            },
+            {
+              "id": "a27f23cf-412b-4142-89e1-5ff1574a1524",
+              "name": "notification_message",
+              "value": "={{ \"New Shopify Order!\\nOrder ID: \" + $json.order_id + \"\\nCustomer: \" + $json.customer_name + \"\\nProduct: \" + $json.product_name + \"\\nQuantity: \" + $json.quantity + \"\\nTotal: $\" + $json.total + \"\\nType: Standard order\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        640,
+        64
+      ],
+      "id": "23d016ea-971d-466f-9bd6-bfc173185579",
+      "name": "Format Standard Order"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Mock Order Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Format Multi-Item Order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Standard Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock Order Data": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Multi-Item Order": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Standard Order": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "placeholder-version-id",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "placeholder-instance-id"
+  },
+  "nodeGroups": [],
+  "id": "YgBZlApdPXNNvT9R",
+  "tags": []
+}
